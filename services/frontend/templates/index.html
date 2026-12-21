@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}ShopLite - Products{% endblock %}
+{% block content %}
+<h1>Products</h1>
+<table id="products">
+  <thead><tr><th>Name</th><th>Price (PKR)</th><th>Stock</th><th>Order</th></tr></thead>
+  <tbody>
+  {% for p in products %}
+    <tr id="product-{{ p.id }}">
+      <td class="name">{{ p.name }}</td>
+      <td>{{ p.price }}</td>
+      <td class="stock">{{ p.stock }}</td>
+      <td>
+        <form method="post" action="/order">
+          <input type="hidden" name="product_id" value="{{ p.id }}">
+          <input type="number" name="quantity" value="1" min="1" aria-label="Quantity for {{ p.name }}">
+          <button type="submit">Order</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2>Add product</h2>
+<form id="add-product" method="post" action="/products">
+  <input name="name" placeholder="Name" aria-label="Name" required>
+  <input name="price" type="number" min="1" placeholder="Price" aria-label="Price" required>
+  <input name="stock" type="number" min="1" placeholder="Stock" aria-label="Stock" required>
+  <button type="submit">Add</button>
+</form>
+{% endblock %}

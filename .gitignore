@@ -1,0 +1,7 @@
+.venvs/
+__pycache__/
+.pytest_cache/
+*.db
+reports/
+build/
+results/

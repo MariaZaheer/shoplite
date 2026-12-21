@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ShopLite{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; color: #1d2733; background: #f6f7f9; }
+    header { background: #17324d; color: #fff; padding: 14px 24px; display: flex; gap: 24px; align-items: center; }
+    header a { color: #fff; }
+    main { max-width: 860px; margin: 24px auto; padding: 0 16px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #dde2e8; }
+    input { padding: 6px; border: 1px solid #9aa7b5; border-radius: 4px; }
+    input[type=number] { width: 80px; }
+    button { padding: 7px 14px; background: #17324d; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+    .msg { padding: 10px 14px; border-radius: 4px; margin-bottom: 14px; }
+    .success { background: #dff3e4; color: #14532d; }
+    .error { background: #fde4e1; color: #7f1d1d; }
+    footer { text-align: center; color: #5b6875; padding: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>ShopLite</strong>
+    <a id="nav-products" href="/">Products</a>
+    <a id="nav-orders" href="/orders">Orders</a>
+  </header>
+  <main>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="msg {{ category }}" id="message">{{ message }}</div>
+    {% endfor %}
+    {% if error %}<div class="msg error" id="service-error">{{ error }}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>Version: <span id="version">{{ version }}</span></footer>
+</body>
+</html>
