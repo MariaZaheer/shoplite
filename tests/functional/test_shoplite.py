@@ -28,7 +28,7 @@ def order(driver, product_id, quantity):
 def test_home_page_lists_products(driver, base_url):
     driver.get(base_url)
     assert "ShopLite" in driver.title
-    assert "Notebook" in text(driver, "#products")
+    assert "NoteThere" in text(driver, "#products")
 
 
 def test_order_reduces_stock_and_appears_in_orders(driver, base_url):
