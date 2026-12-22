@@ -1,11 +1,18 @@
 {% extends "base.html" %}
 {% block title %}ShopLite - Products{% endblock %}
 {% block content %}
-<h1>Products</h1>
+<h1>Our Products</h1>
 <table id="products">
-  <thead><tr><th>Name</th><th>Price (PKR)</th><th>Stock</th><th>Order</th></tr></thead>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Price (PKR)</th>
+      <th>Stock</th>
+      <th>Order</th>
+    </tr>
+  </thead>
   <tbody>
-  {% for p in products %}
+    {% for p in products %}
     <tr id="product-{{ p.id }}">
       <td class="name">{{ p.name }}</td>
       <td>{{ p.price }}</td>
@@ -18,7 +25,7 @@
         </form>
       </td>
     </tr>
-  {% endfor %}
+    {% endfor %}
   </tbody>
 </table>
 <h2>Add product</h2>
