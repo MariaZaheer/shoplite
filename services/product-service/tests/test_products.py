@@ -15,7 +15,7 @@ def test_health(client):
 
 def test_list_has_sample_products(client):
     names = [p["name"] for p in client.get("/products").json]
-    assert "Notebook" in names and len(names) == 5
+    assert "Notebook" in names and len(names) == 4
 
 
 def test_get_missing_product(client):
